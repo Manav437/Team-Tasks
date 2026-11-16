@@ -272,7 +272,7 @@ export default function TeamPage({ params }) {
             <main className={`${styles.mainFrame} ${styles.boardFrame}`}>
                 <div className={styles.boardHeader}>
                     <PageHeader
-                        title={team?.name || "Team board"}
+                        title={team?.name || "Team"}
                         parent={{ label: "Teams", href: "/teams" }}
                         actions={<>
                                 <div className="relative group w-full min-w-0 sm:w-56">

@@ -5,7 +5,6 @@ import Image from "next/image";
 import { signIn } from "next-auth/react";
 import { PiEye, PiEyeSlash } from "react-icons/pi";
 import { MdArrowBackIosNew } from "react-icons/md";
-import DitherBackground from "./dither-background";
 import ThemeSwitch from "../theme-switch";
 import styles from "./auth-panel.module.css";
 
@@ -23,7 +22,6 @@ function GoogleIcon() {
 export default function AuthPanel({ signup = false, form, onChange, onSubmit, error, loading, showPassword, onTogglePassword }) {
     return (
         <main className={styles.page}>
-            <DitherBackground className={styles.background} />
             <div className={styles.vignette} aria-hidden="true" />
             <Link href="/" className={styles.back}><MdArrowBackIosNew size={12} aria-hidden="true" /> Back</Link>
             <div className={styles.themeControl}><ThemeSwitch /></div>

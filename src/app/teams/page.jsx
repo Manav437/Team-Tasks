@@ -200,13 +200,8 @@ export default function TeamsPage() {
                             Create Team
                         </button>
                     </>} />
-                    <div className={styles.directoryBar}>
-                        <span>Team directory</span>
-                        {/* <span>{loading ? "Loading teams…" : `${filteredTeams.length} teams on this page`}</span>*/}
-                    </div>
-
                     <div className={styles.teamsList}>
-                        <div className="w-full">
+                        <div className={styles.teamsListContent}>
                             {error && (
                                 <p role="alert" className="mb-5 rounded-md border border-danger-border bg-danger-bg px-4 py-3 text-sm text-danger">{error}</p>
                             )}
@@ -249,17 +244,18 @@ export default function TeamsPage() {
                                                     </button>
                                                 </div>
                                             ) : (
-                                                <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-3 md:gap-4">
-                                                    {filteredTeams.map((team) => {
-                                                        const totalTasks = team.tasks?.length || 0;
-                                                        const completedTasks = team.tasks?.filter(t => t.status === "Completed").length || 0;
+                                                <div className={`${styles.teamGridArea} rounded-md border border-line bg-raised p-2 md:p-3`}>
+                                                    <div className={`${styles.teamGrid} grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-3`}>
+                                                        {filteredTeams.map((team) => {
+                                                            const totalTasks = team.tasks?.length || 0;
+                                                            const completedTasks = team.tasks?.filter(t => t.status === "Completed").length || 0;
 
-                                                        return (
-                                                            <div
-                                                                key={team.id || team._id}
-                                                                className={`${styles.teamCard} p-3.5 md:p-[22px]`}
-                                                            >
-                                                                <div className="flex justify-between items-start gap-2 mb-2 md:gap-3 md:mb-5">
+                                                            return (
+                                                                <div
+                                                                    key={team.id || team._id}
+                                                                    className={`${styles.teamCard} p-3 md:p-4`}
+                                                                >
+                                                                <div className="flex justify-between items-start gap-2 mb-2 md:gap-3 md:mb-3">
                                                                     <div className="min-w-0 self-center"><p className={`${styles.teamLabel} hidden md:block mb-2.5`}>{totalTasks} {totalTasks === 1 ? "task" : "tasks"}</p>
                                                                         <h2 className="min-w-0 self-center text-base md:text-[19px] text-ink break-words">
                                                                             <Link href={`/teams/${team.id || team._id}`} className="hover:text-ink transition-colors">{team.name}</Link>
@@ -294,7 +290,7 @@ export default function TeamsPage() {
                                                                 </div>
 
                                                                 <div className="flex items-center gap-4 md:contents">
-                                                                <div className="min-w-0 flex-1 md:mb-5">
+                                                                <div className="min-w-0 flex-1 md:mb-3">
                                                                     <div className="flex flex-col gap-2.5">
                                                                         <div className={`flex justify-between gap-2 text-muted ${styles.progressLabel}`}>
                                                                             <span>{completedTasks} of {totalTasks} complete</span>
@@ -311,7 +307,7 @@ export default function TeamsPage() {
 
                                                                 <Link
                                                                     href={`/teams/${team.id || team._id}`}
-                                                                    className="flex min-h-10 shrink-0 items-center justify-between gap-2 text-muted hover:text-ink transition-colors md:min-h-0 md:border-t md:border-line md:pt-4 md:mt-auto"
+                                                                    className="flex min-h-10 shrink-0 items-center justify-between gap-2 text-muted hover:text-ink transition-colors md:min-h-0 md:border-t md:border-line md:pt-3 md:mt-auto"
                                                                 >
                                                                     <div className="flex items-center gap-3">
                                                                         <span className="text-xs md:text-sm font-medium">Open board</span>
@@ -319,9 +315,10 @@ export default function TeamsPage() {
                                                                     <MdArrowForward aria-hidden="true" />
                                                                 </Link>
                                                                 </div>
-                                                            </div>
-                                                        );
-                                                    })}
+                                                                </div>
+                                                            );
+                                                        })}
+                                                    </div>
                                                 </div>
                                             )}
 

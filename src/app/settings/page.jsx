@@ -22,7 +22,12 @@ export default function SettingsPage() {
                     </h2>
                     {/* <span>PERSONAL PREFERENCE</span>*/}
                 </div>
-                <div className={styles.appearance}><div><h3>Color theme</h3><p>Choose a light workspace or a softer dark view. Your choice is saved on this device.</p></div><ThemeSwitch /></div>
+                <div className={styles.appearance}>
+                    <div>
+                        <h3>Change Theme</h3>
+                    </div>
+                    <ThemeSwitch />
+                </div>
             </section>
             <section className={`${styles.panel} mt-6`} aria-labelledby="preferences-heading"><div className={styles.panelHeading}><h2 id="preferences-heading">Account & preferences</h2></div>
                 <ul>{sections.map(({ title, icon: Icon, description }) => <li key={title} className={styles.pipelineRow}><div className="flex items-start gap-3"><Icon size={17} className="mt-0.5 shrink-0 text-subtle" aria-hidden="true" /><div><h3>{title}</h3><p>{description}</p></div></div><span>Coming soon</span></li>)}</ul>

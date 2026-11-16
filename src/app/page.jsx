@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { useSession } from "next-auth/react";
-import { PiArrowRight, PiCheck, PiSparkle, PiUsersThree, PiListChecks, PiLockKey } from "react-icons/pi";
+import { PiArrowRight, PiSparkle, PiUsersThree, PiListChecks, PiLockKey } from "react-icons/pi";
 import { Navbar } from "@/components/sections/navbar";
 import Footer from "@/components/sections/footer";
 import FaqSection from "@/components/sections/faq-section";
@@ -16,12 +17,6 @@ const features = [
     { icon: PiSparkle, title: "The update, already written.", text: "Turn your team's task progress into a concise AI summary, with suggested next steps for your review." },
     { icon: PiLockKey, title: "Your workspace, protected.", text: "Sign in with Google or email and password. Your teams and tasks stay connected to your account." },
 ];
-const columns = [
-    { title: "Not Started", color: "#a3a3a3", tasks: [{ title: "Plan the next sprint", note: "Outline priorities for the team", date: "Due 12 Nov" }, { title: "Review onboarding flow", note: "Gather feedback and next steps", date: "Due 14 Nov" }] },
-    { title: "In Progress", color: "var(--app-progress)", tasks: [{ title: "Update the product brief", note: "Bring the latest decisions together", date: "Due 10 Nov" }] },
-    { title: "Completed", color: "#6ee7b7", tasks: [{ title: "Publish release notes", note: "Ready for the next chapter", date: "Completed" }] },
-];
-
 export default function Home() {
     const { data: session } = useSession();
     const destination = session ? "/teams" : "/auth/signup";
@@ -64,7 +59,7 @@ export default function Home() {
                     <p className={styles.eyebrow}>
                         <span className={styles.signal} /> A little less admin. A little more progress.
                     </p>
-                    <h1>Less chasing.<br /><span>More moving forward.</span></h1>
+                    <h1>Keep every team aligned.<br /><span>Move every task forward.</span></h1>
                     <p className={styles.lead}>A quieter way to manage your teams. Keep tasks organized,<br className={styles.desktopBreak} /> deadlines visible, and progress in focus - all in one place.</p>
                     <div className={styles.actions}>
                         <Link href={destination} className={styles.primary}>
@@ -77,26 +72,25 @@ export default function Home() {
                 </div>
             </section>
 
-            <section data-reveal="visible" id="workspace-preview" className={styles.previewSection} aria-label="Example task board">
-                <div className={styles.previewCaption}><span>YOUR WORK, AT A GLANCE</span><span>EXAMPLE WORKSPACE</span></div>
+            <section data-reveal="visible" id="workspace-preview" className={styles.previewSection} aria-label="Team Tasks dashboard screenshot">
+                <div className={styles.previewCaption}><span>YOUR WORK, AT A GLANCE</span><span>TEAM TASKS DASHBOARD</span></div>
                 <div className={styles.preview}>
-                    <div className={styles.previewBar}><span className={styles.previewBreadcrumb}>Workspace <span>/</span> Product team</span><span className={styles.previewTag}>Task board</span></div>
-                    <div className={styles.boardHeading}>
-                        <div>
-                            {/* <p className={styles.eyebrow}>KEEP THE TEAM MOVING</p>*/}
-                            <h2>Product team</h2>
-                        </div>
-                        <span className={styles.taskCount}>4 tasks · 1 completed</span>
-                    </div>
-                    <div className={styles.board}>
-                        {columns.map(column => <div className={styles.column} key={column.title}>
-                            <div className={styles.columnTitle}><span><i style={{ background: column.color }} />{column.title}</span><span>{column.tasks.length}</span></div>
-                            {column.tasks.map(task => <div className={styles.task} key={task.title}><h3>{task.title}</h3><p>{task.note}</p><span className={styles.taskDate}>{column.title === "Completed" && <PiCheck aria-hidden="true" />}{task.date}</span></div>)}
-                        </div>)}
-                    </div>
-                    <div className={styles.previewFoot}>
-                        <PiSparkle aria-hidden="true" /><span>The details in one place. The bigger picture, always in reach.</span>
-                    </div>
+                    <Image
+                        src="/team-tasks-lightmode.jpg"
+                        alt="Team Tasks dashboard in light mode"
+                        width={3080}
+                        height={2094}
+                        sizes="(max-width: 1152px) calc(100vw - 48px), 1072px"
+                        className={`${styles.previewImage} ${styles.previewImageLight}`}
+                    />
+                    <Image
+                        src="/team-tasks-darkmode.jpg"
+                        alt="Team Tasks dashboard in dark mode"
+                        width={3122}
+                        height={2122}
+                        sizes="(max-width: 1152px) calc(100vw - 48px), 1072px"
+                        className={`${styles.previewImage} ${styles.previewImageDark}`}
+                    />
                 </div>
             </section>
 

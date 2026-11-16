@@ -2,6 +2,16 @@
 
 @import "./theme.css";
 
+@theme {
+    --radius-xs: 4px;
+    --radius-sm: 5px;
+    --radius-md: 5px;
+    --radius-lg: 5px;
+    --radius-xl: 5px;
+    --radius-2xl: 5px;
+    --radius-3xl: 5px;
+}
+
 @theme inline {
     --color-canvas: var(--app-bg);
     --color-panel: var(--app-panel);
@@ -20,7 +30,11 @@
     --color-on-accent: var(--app-on-accent);
 }
 
-
+@layer base {
+    :where(button, input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+        border-radius: var(--app-radius);
+    }
+}
 
 body,
 html {

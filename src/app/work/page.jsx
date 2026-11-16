@@ -17,6 +17,7 @@ export default function WorkPage() {
     const [error, setError] = useState("");
     const requestRef = useRef(null);
     const dateRef = useRef("");
+
     const loadWork = useCallback(async () => {
         requestRef.current?.abort();
         const controller = new AbortController();
@@ -55,10 +56,10 @@ export default function WorkPage() {
     return <div className="dashboard-theme flex min-h-screen bg-canvas"><Sidebar />
         <main className={styles.mainFrame}><div className={styles.content}>
             <PageHeader title="Work" actions={status === "authenticated" && <button type="button" onClick={loadWork} disabled={refreshing} className="inline-flex min-h-10 items-center gap-2 rounded-xs border border-line bg-panel px-3 text-xs text-muted hover:bg-raised disabled:opacity-50"><RiRefreshLine aria-hidden="true" className={refreshing ? "motion-safe:animate-spin" : ""} />{refreshing ? "Refreshing…" : "Refresh"}</button>} />
-            <p className="mb-5 text-sm text-muted">What needs attention, across every team.</p>
-            {status === "unauthenticated" ? <p className="border border-line bg-panel p-6 text-sm text-muted"><Link href="/auth/login" className="text-ink underline underline-offset-4">Sign in</Link> to see your teams’ deadlines.</p> : <>
+            {/* <p className="mb-5 text-sm text-muted">What needs attention, across every team.</p> */}
+            {status === "unauthenticated" ? <p className="rounded-md border border-line bg-panel p-6 text-sm text-muted"><Link href="/auth/login" className="text-ink underline underline-offset-4">Sign in</Link> to see your teams’ deadlines.</p> : <>
                 {error && <div role="alert" className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-md border border-danger-border bg-danger-bg p-4 text-xs text-danger"><span>{error}{overview && " Showing the last loaded tasks."}</span><button type="button" disabled={refreshing} onClick={loadWork} className="underline underline-offset-4">Try again</button></div>}
-                {loading ? <div role="status" aria-label="Loading work overview" className="space-y-5"><div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{[0,1,2,3].map(key => <div key={key} className="h-28 border border-line bg-panel motion-safe:animate-pulse" />)}</div><div className="h-52 border border-line bg-panel motion-safe:animate-pulse" /><span className="sr-only">Loading your tasks…</span></div> : overview && <WorkOverview overview={overview} />}
+                {loading ? <div role="status" aria-label="Loading work overview" className="space-y-5"><div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{[0,1,2,3].map(key => <div key={key} className="h-28 rounded-md border border-line bg-panel motion-safe:animate-pulse" />)}</div><div className="h-52 rounded-md border border-line bg-panel motion-safe:animate-pulse" /><span className="sr-only">Loading your tasks…</span></div> : overview && <WorkOverview overview={overview} />}
             </>}
         </div></main>
     </div>;

@@ -41,7 +41,10 @@ export default function SummaryModal({ open, isLoading, summary, onClose }) {
     if (!open) return null;
     return <dialog ref={dialogRef} className={styles.modal} aria-labelledby="ai-summary-title" onCancel={onClose} onClose={onClose} onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
         <div className={styles.content}>
-            <header className={styles.header}><div><p>TEAM OVERVIEW</p><h2 id="ai-summary-title">AI summary</h2></div><button type="button" onClick={onClose} aria-label="Close AI summary" className={styles.iconButton}><RiCloseLine size={20} /></button></header>
+            <header className={styles.header}>
+            <div>
+            {/* <p>TEAM OVERVIEW</p> */}
+            <h2 id="ai-summary-title">AI summary</h2></div><button type="button" onClick={onClose} aria-label="Close AI summary" className={styles.iconButton}><RiCloseLine size={20} /></button></header>
             <div className={styles.body} aria-busy={isLoading}>
                 {isLoading ? <div className={styles.loading} role="status" aria-live="polite"><span className={styles.spinner} aria-hidden="true" /><span>Preparing your team summary…</span></div> : <div className={styles.markdown}><ReactMarkdown skipHtml disallowedElements={["img"]}>{summary || "No summary was returned. Please try again."}</ReactMarkdown></div>}
             </div>

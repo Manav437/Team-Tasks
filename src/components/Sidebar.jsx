@@ -5,23 +5,23 @@ import Image from "next/image";
 import { useSession, signOut } from "next-auth/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { RiCloseLine, RiGroupLine, RiLogoutBoxRLine, RiMenuLine, RiSettings3Line, RiBriefcase4Line } from "react-icons/ri";
+import { PiBriefcase, PiGearSix, PiList, PiSignOut, PiUsersThree, PiX } from "react-icons/pi";
 import ConfirmModal from "./confirm-modal";
 import ThemeSwitch from "./theme-switch";
 import styles from "./sidebar-account.module.css";
 
 const navLinks = [
-    { href: "/teams", label: "Teams", icon: RiGroupLine },
-    { href: "/work", label: "Work", icon: RiBriefcase4Line },
-    { href: "/settings", label: "Settings", icon: RiSettings3Line },
+    { href: "/teams", label: "Teams", icon: PiUsersThree },
+    { href: "/work", label: "Work", icon: PiBriefcase },
+    { href: "/settings", label: "Settings", icon: PiGearSix },
 ];
 
 const focusRing = "focus-visible:ring-2 focus-visible:ring-blue-300";
 
-function Brand({ onClick }) {
+function Brand({ onClick, compact = false }) {
     return (
-        <Link href="/" onClick={onClick} className={`flex w-fit items-center gap-2.5 rounded-md ${focusRing}`}>
-            <Image src="/TaskPilot-favicon.png" alt="" width={30} height={30} className="shrink-0 object-contain" />
+        <Link href="/" onClick={onClick} className={`flex w-fit items-center ${compact ? "gap-1.5" : "gap-2.5"} rounded-md ${focusRing}`}>
+            <Image src="/TaskPilot-favicon.png" alt="" width={compact ? 24 : 30} height={compact ? 24 : 30} className="shrink-0 object-contain" />
             <span className="text-base font-semibold tracking-tight text-ink">Team Tasks</span>
         </Link>
     );
@@ -42,7 +42,7 @@ function Avatar({ src, name }) {
 
 function Navigation({ pathname, onNavigate }) {
     return (
-        <nav aria-label="Main navigation" className="flex-1 space-y-1 px-3 py-6">
+        <nav aria-label="Main navigation" className="flex-1 space-y-1 px-3 py-5">
             {navLinks.map(({ href, label, icon: Icon }) => {
                 const active = pathname === href || pathname.startsWith(`${href}/`);
                 return (
@@ -72,8 +72,14 @@ function Account({ name, email, image, onSignOut, desktop = false }) {
             <div className={desktop ? styles.profile : "flex items-center gap-2.5 px-1 py-1"}>
                 <Avatar key={image || "initials"} src={image} name={name} />
                 <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-ink" title={name}>{name}</p>
-                    {email && <p className="mt-0.5 truncate text-xs text-muted" title={email}>{email}</p>}
+                    {desktop ? (
+                        email ? <p className="truncate text-xs text-muted" title={email}>{email}</p> : null
+                    ) : (
+                        <>
+                            <p className="truncate text-sm font-medium text-ink" title={name}>{name}</p>
+                            {email && <p className="mt-0.5 truncate text-xs text-muted" title={email}>{email}</p>}
+                        </>
+                    )}
                 </div>
             </div>
             <button
@@ -81,7 +87,7 @@ function Account({ name, email, image, onSignOut, desktop = false }) {
                 className={desktop ? styles.signOut : `mt-3 flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2 py-2 text-sm text-muted transition-colors hover:bg-danger-bg hover:text-danger ${focusRing}`}
                 onClick={onSignOut}
             >
-                <RiLogoutBoxRLine size={17} aria-hidden="true" />
+                <PiSignOut size={17} aria-hidden="true" />
                 Sign out
             </button>
         </div>
@@ -120,8 +126,8 @@ export function Sidebar() {
     return (
         <>
             <aside className="sticky top-0 hidden h-dvh w-56 shrink-0 self-start flex-col overflow-y-auto border-r border-line bg-panel md:flex">
-                <div className="px-6 py-4 pt-6">
-                    <Brand />
+                <div className="border-b border-line px-6 py-5">
+                    <Brand compact />
                 </div>
                 <Navigation pathname={pathname} />
                 {/* <div className="px-4 pb-4"><ThemeSwitch /></div>*/}
@@ -137,7 +143,7 @@ export function Sidebar() {
                     className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-muted transition-colors hover:bg-raised hover:text-ink ${focusRing}`}
                     onClick={() => setSidebarOpen(true)}
                 >
-                    <RiMenuLine size={21} />
+                    <PiList size={21} />
                 </button>
                 <Brand />
                 <Avatar key={image || "initials"} src={image} name={name} />
@@ -162,7 +168,7 @@ export function Sidebar() {
                             className={`flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted transition-colors hover:bg-raised hover:text-ink ${focusRing}`}
                             onClick={closeSidebar}
                         >
-                            <RiCloseLine size={21} />
+                            <PiX size={21} />
                         </button>
                     </div>
                     <Navigation pathname={pathname} onNavigate={closeSidebar} />

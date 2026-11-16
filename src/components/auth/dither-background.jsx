@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
-export default function DitherBackground({ className }) {
+export default function DitherBackground({ className, pixelSize = 4 }) {
     const canvasRef = useRef(null);
 
     useEffect(() => {
@@ -41,8 +41,8 @@ export default function DitherBackground({ className }) {
 
         const resize = () => {
             // A small bitmap keeps the ordered dots crisp and rendering inexpensive.
-            canvas.width = Math.min(480, Math.ceil(window.innerWidth / 4));
-            canvas.height = Math.min(300, Math.ceil(window.innerHeight / 4));
+            canvas.width = Math.min(Math.ceil(1920 / pixelSize), Math.ceil(window.innerWidth / pixelSize));
+            canvas.height = Math.min(Math.ceil(1200 / pixelSize), Math.ceil(window.innerHeight / pixelSize));
             pixels = context.createImageData(canvas.width, canvas.height);
             draw(performance.now());
         };

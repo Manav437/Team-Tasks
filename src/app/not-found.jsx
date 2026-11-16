@@ -1,56 +1,39 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { PiArrowRight } from "react-icons/pi";
 
 export default function NotFound() {
-    const router = useRouter();
     return (
-        <main className="min-h-screen flex flex-col items-center justify-center bg-[url('/landing-page-bg.png')] px-4">
-            <section className="bg-panel/40 rounded-lg shadow-lg p-8 max-w-sm w-full flex flex-col gap-4 items-start">
-                <div className="flex items-start justify-between gap-3 mb-2 w-full">
+        <main className="flex min-h-screen items-center justify-center bg-canvas px-4 py-12 text-ink">
+            <div className="w-full max-w-sm">
+                <Link href="/" className="mb-5 inline-flex items-center gap-2.5 rounded-md text-sm font-semibold tracking-tight text-ink focus-visible:ring-2 focus-visible:ring-blue-300">
                     <Image
-                        className="cursor-pointer"
-                        onClick={() => router.push("/")}
-                        height={41}
-                        width={45}
-                        alt="TaskTeams logo"
+                        height={28}
+                        width={28}
+                        alt=""
                         src="/TaskPilot-favicon.png"
-                        aria-label="Go to home"
-                        title="Go to home"
                         priority
                     />
-                    <div className="flex flex-col">
-                        <h1 className="text-xl mr-0  border-b-2 border-slate-500 text-end font-extrabold text-slate-800 leading-tight">
-                            404
-                        </h1>
-                        <h2 className="text-lg font-bold text-slate-800">
-                            Page Not Found
-                        </h2>
-                    </div>
-                </div>
-                <p className="text-muted mb-2 text-start rounded-md text-[15px]">
-                    This page took a wrong turn at{" "}
-                    <a
-                        className="text-subtle italic hover:text-muted underline"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        href="https://en.wikipedia.org/wiki/Breaking_Bad"
-                    >
-                        Albuquerque.
-                    </a>{" "}
-                    (Or maybe it just doesn&apos;t exist.) Either way,
-                    let&apos;s get you back on track!
-                </p>
-                <Link
-                    href="/"
-                    className="group flex items-center mx-auto justify-between gap-2 transition-all duration-300 bg-accent text-on-accent px-5 py-2.5 rounded-xl font-semibold shadow-lg hover:bg-accent/90 active:scale-95"
-                >
-                    Go back Home
-                    <PiArrowRight className="transition-transform group-hover:translate-x-[1.5px]" size={15} />
+                    Team Tasks
                 </Link>
-            </section>
+                <section className="w-full rounded-md border border-line bg-panel p-7 shadow-sm" aria-labelledby="not-found-heading">
+                    <p className="font-mono text-xs uppercase tracking-widest text-subtle">404 / Page not found</p>
+                    <h1 id="not-found-heading" className="mt-4 text-2xl font-medium tracking-tight text-ink">
+                        This page isn&apos;t on the board.
+                    </h1>
+                    <p className="mt-3 text-sm leading-relaxed text-muted">
+                        The link may be incorrect, or the page may have moved. Let&apos;s get you back to your teams.
+                    </p>
+                    <Link
+                        href="/"
+                        className="group mt-6 inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-on-accent transition-colors hover:bg-accent/90 focus-visible:ring-2 focus-visible:ring-blue-300"
+                    >
+                        Return home
+                        <PiArrowRight aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" size={16} />
+                    </Link>
+                </section>
+            </div>
         </main>
     );
 }

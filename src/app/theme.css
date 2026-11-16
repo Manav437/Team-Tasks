@@ -1,5 +1,6 @@
 :root {
     color-scheme: light;
+    --app-radius: 5px;
     --app-bg: #f7f7f5;
     --app-panel: #ffffff;
     --app-raised: #ededeb;

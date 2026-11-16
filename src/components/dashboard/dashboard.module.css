@@ -25,7 +25,8 @@
 .badge {
     padding: 3px 7px;
     border: 1px solid var(--app-border);
-    font-family: var(--font-jetbrains-mono), monospace;
+    border-radius: var(--app-radius);
+    font-family: var(--font-geist-sans), sans-serif;
     font-size: 9px;
     text-transform: uppercase;
     letter-spacing: .6px;
@@ -73,7 +74,7 @@
     gap: 12px;
     margin: 0 0 16px;
     color: var(--app-subtle);
-    /*font-family: var(--font-jetbrains-mono), monospace;*/
+    font-family: var(--font-geist-sans), sans-serif;
     font-size: 9px;
     text-transform: uppercase;
     letter-spacing: .9px;
@@ -84,6 +85,7 @@
     min-width: 0;
     flex-direction: column;
     border: 1px solid var(--app-border);
+    border-radius: var(--app-radius);
     background: var(--app-panel);
     transition: border-color .2s;
 }
@@ -94,7 +96,7 @@
 
 .teamLabel {
     color: var(--app-subtle);
-    font-family: var(--font-jetbrains-mono), monospace;
+    font-family: var(--font-geist-sans), sans-serif;
     font-size: 9px;
     text-transform: uppercase;
     letter-spacing: .9px;
@@ -106,7 +108,7 @@
 }
 
 .progressLabel {
-    font-family: var(--font-jetbrains-mono), monospace;
+    font-family: var(--font-geist-sans), sans-serif;
     font-size: 10px;
     font-variant-numeric: tabular-nums;
 }
@@ -116,7 +118,9 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1px;
     border: 1px solid var(--app-border);
+    border-radius: var(--app-radius);
     background: var(--app-border);
+    overflow: hidden;
 }
 
 .stat {
@@ -125,7 +129,7 @@
 }
 
 .stat dt {
-    font-family: var(--font-jetbrains-mono), monospace;
+    font-family: var(--font-geist-sans), sans-serif;
     font-size: 9px;
     text-transform: uppercase;
     letter-spacing: .7px;
@@ -143,6 +147,7 @@
 
 .panel {
     border: 1px solid var(--app-border);
+    border-radius: var(--app-radius);
     background: var(--app-panel);
 }
 
@@ -163,7 +168,7 @@
 }
 
 .panelHeading>span {
-    font-family: var(--font-jetbrains-mono), monospace;
+    font-family: var(--font-geist-sans), sans-serif;
     font-size: 9px;
     color: var(--app-subtle);
 }
@@ -204,6 +209,7 @@
 .pipelineRow>span {
     padding: 5px 8px;
     border: 1px solid var(--app-border);
+    border-radius: var(--app-radius);
     color: var(--app-muted);
     font-size: 10px;
     white-space: nowrap;
@@ -276,6 +282,7 @@
     flex-direction: column;
     width: 100%;
     border: 1px solid var(--app-border);
+    border-radius: var(--app-radius);
     background: var(--app-field);
 }
 
@@ -293,6 +300,7 @@
     background: var(--app-panel);
     padding: 16px;
     border: 1px solid var(--app-border);
+    border-radius: var(--app-radius);
     text-align: left;
     cursor: pointer;
     transition: border-color .2s;
@@ -317,6 +325,22 @@
 @media (max-width: 767px) {
     .content {
         padding: 104px 20px 32px;
+    }
+
+    .teamsContent {
+        padding: 96px 16px 24px;
+    }
+
+    .teamsContent .header {
+        margin-bottom: 16px;
+    }
+
+    .teamsContent .breadcrumb {
+        margin-bottom: 12px;
+    }
+
+    .teamsContent .headingRow {
+        padding-bottom: 16px;
     }
 
     .boardHeader {
@@ -376,13 +400,13 @@
 .teamsPagination {
     display: flex;
     justify-content: center;
-    padding-top: 24px;
+    padding-top: 16px;
 }
 
 @media (min-width: 768px) {
     .teamsMain {
         min-height: 0;
-        overflow: hidden;
+        overflow-y: auto;
     }
 
     .teamsContent {
@@ -390,24 +414,56 @@
         height: 100%;
         min-height: 0;
         flex-direction: column;
-        padding-bottom: 24px;
+        padding: 24px 24px 16px;
     }
 
-    .teamsContent>header,
-    .teamsContent>.directoryBar,
-    .teamsPagination {
-        flex-shrink: 0;
+    .teamsContent .header {
+        margin-bottom: 16px;
+    }
+
+    .teamsContent .breadcrumb {
+        margin-bottom: 14px;
+    }
+
+    .teamsContent .headingRow {
+        padding-bottom: 16px;
     }
 
     .teamsList {
+        display: flex;
         min-height: 0;
         flex: 1;
+        overflow: hidden;
+    }
+
+    .teamsListContent {
+        display: flex;
+        min-height: 0;
+        flex: 1;
+        flex-direction: column;
+    }
+
+    .teamGridArea {
+        display: flex;
+        min-height: 0;
+        flex: 1;
+        flex-direction: column;
         overflow-y: auto;
-        overscroll-behavior-y: contain;
-        /* Overlay scrollbars (including macOS) do not reserve a gutter. */
-        padding: 3px 16px 3px 3px;
-        margin: -3px 0 -3px -3px;
-        scrollbar-gutter: stable;
+    }
+
+    .teamGrid {
+        min-height: 0;
+    }
+
+    .teamsPagination {
+        flex-shrink: 0;
+    }
+}
+
+@media (min-width: 1280px) {
+    .teamGrid {
+        flex: 1;
+        grid-template-rows: repeat(3, minmax(0, 1fr));
     }
 }
 
@@ -437,7 +493,7 @@
     }
 
     .mainFrame.teamsMain {
-        overflow: hidden;
+        overflow-y: auto;
     }
 
     .mainFrame.boardFrame {
