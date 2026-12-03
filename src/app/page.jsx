@@ -17,6 +17,7 @@ const features = [
     { icon: PiSparkle, title: "The update, already written.", text: "Turn your team's task progress into a concise AI summary, with suggested next steps for your review." },
     { icon: PiLockKey, title: "Your workspace, protected.", text: "Sign in with Google or email and password. Your teams and tasks stay connected to your account." },
 ];
+
 export default function Home() {
     const { data: session } = useSession();
     const destination = session ? "/teams" : "/auth/signup";
@@ -61,14 +62,14 @@ export default function Home() {
                     </p>
                     <h1>Keep every team aligned.<br /><span>Move every task forward.</span></h1>
                     <p className={styles.lead}>A quieter way to manage your teams. Keep tasks organized,<br className={styles.desktopBreak} /> deadlines visible, and progress in focus - all in one place.</p>
-                    <div className={styles.actions}>
+                    {/* <div className={styles.actions}>
                         <Link href={destination} className={styles.primary}>
                             {session ? "Open workspace" : "Create your workspace"}
                             <PiArrowRight aria-hidden="true" />
                         </Link>
-                        {/* <Link href="#workspace-preview" className={styles.secondary}>Take a look <span aria-hidden="true">↘</span></Link>*/}
+                        <Link href="#workspace-preview" className={styles.secondary}>Take a look <span aria-hidden="true">↘</span></Link>
                     </div>
-                    <p className={styles.heroNote}>Built for managers. Designed to stay out of your way.</p>
+                    <p className={styles.heroNote}>Built for managers. Designed to stay out of your way.</p>*/}
                 </div>
             </section>
 
@@ -76,7 +77,7 @@ export default function Home() {
                 <div className={styles.previewCaption}><span>YOUR WORK, AT A GLANCE</span><span>TEAM TASKS DASHBOARD</span></div>
                 <div className={styles.preview}>
                     <Image
-                        src="/team-tasks-lightmode.jpg"
+                        src="/team-tasks-lightmode.png"
                         alt="Team Tasks dashboard in light mode"
                         width={3080}
                         height={2094}
@@ -84,7 +85,7 @@ export default function Home() {
                         className={`${styles.previewImage} ${styles.previewImageLight}`}
                     />
                     <Image
-                        src="/team-tasks-darkmode.jpg"
+                        src="/team-tasks-darkmode.png"
                         alt="Team Tasks dashboard in dark mode"
                         width={3122}
                         height={2122}
@@ -107,12 +108,12 @@ export default function Home() {
                 </p>*/}
                 <h2 className="p-3">Your next clear day<br /><span>starts here.</span></h2>
                 <Link href={destination} className={styles.primary}>
-                    {session ? "Back to your workspace" : "Get started with Team Tasks"}
+                    {session ? "Dashboard" : "Get started"}
                     <PiArrowRight aria-hidden="true" />
                 </Link>
             </section>
 
-            <Footer />
+            <Footer signedIn={Boolean(session)} />
         </main>
     );
 }

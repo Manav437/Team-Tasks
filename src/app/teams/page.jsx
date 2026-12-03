@@ -168,7 +168,15 @@ export default function TeamsPage() {
 
             <main className={`${styles.mainFrame} ${styles.teamsMain}`}>
                 <div className={`${styles.content} ${styles.teamsContent}`}>
-                    <PageHeader title="Teams" description="Your teams, their tasks, and the bigger picture." actions={<>
+                    <PageHeader title="Teams" description="Your teams, their tasks, and the bigger picture." titleAction={
+                        <button
+                            onClick={() => setShowForm(true)}
+                            className="md:hidden inline-flex shrink-0 items-center gap-1 rounded-md bg-accent px-2.5 py-2 text-xs font-medium text-on-accent hover:bg-accent/90 focus-visible:ring-2 focus-visible:ring-blue-300"
+                        >
+                            <IoIosAdd size={18} aria-hidden="true" />
+                            Create team
+                        </button>
+                    } actions={<>
                         <div className="relative group w-full sm:w-64">
                             <div className="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-subtle transition-colors">
                                 <MdSearch size={20} />
@@ -194,7 +202,7 @@ export default function TeamsPage() {
 
                         <button
                             onClick={() => setShowForm(true)}
-                            className="cursor-pointer flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xs bg-accent text-on-accent font-medium hover:bg-accent/90 transition-colors text-sm focus-visible:ring-2 focus-visible:ring-blue-300"
+                            className="hidden md:flex cursor-pointer items-center justify-center gap-1.5 px-2.5 py-2 rounded-xs bg-accent text-on-accent font-medium hover:bg-accent/90 transition-colors text-sm focus-visible:ring-2 focus-visible:ring-blue-300"
                         >
                             <IoIosAdd size={24} />
                             Create Team
@@ -255,66 +263,66 @@ export default function TeamsPage() {
                                                                     key={team.id || team._id}
                                                                     className={`${styles.teamCard} p-3 md:p-4`}
                                                                 >
-                                                                <div className="flex justify-between items-start gap-2 mb-2 md:gap-3 md:mb-3">
-                                                                    <div className="min-w-0 self-center"><p className={`${styles.teamLabel} hidden md:block mb-2.5`}>{totalTasks} {totalTasks === 1 ? "task" : "tasks"}</p>
-                                                                        <h2 className="min-w-0 self-center text-base md:text-[19px] text-ink break-words">
-                                                                            <Link href={`/teams/${team.id || team._id}`} className="hover:text-ink transition-colors">{team.name}</Link>
-                                                                        </h2></div>
-                                                                    <div className="flex shrink-0 items-center gap-1">
-                                                                        <button
-                                                                            onClick={(e) => {
-                                                                                e.preventDefault();
-                                                                                handleAISummary(team);
-                                                                            }}
-                                                                            disabled={isSummarizing}
-                                                                            className="inline-flex h-10 w-10 md:h-8 md:w-8 items-center justify-center rounded-md text-subtle hover:bg-raised hover:text-ink transition-colors cursor-pointer disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-blue-300"
-                                                                            title="AI Summary"
-                                                                            aria-label={`Summarize ${team.name}`}
-                                                                        >
-                                                                            {isSummarizing ? (
-                                                                                <AiOutlineLoading3Quarters className="animate-spin text-sm" />
-                                                                            ) : (
-                                                                                <RiGeminiFill className="text-sm" />
-                                                                            )}
-                                                                        </button>
-                                                                        <button
-                                                                            onClick={() => setTeamToDelete(team)}
-                                                                            disabled={deletingTeamId === (team.id || team._id)}
-                                                                            className="inline-flex h-10 w-10 md:h-8 md:w-8 items-center justify-center rounded-md text-subtle hover:bg-danger-bg hover:text-danger transition-colors cursor-pointer disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-blue-300"
-                                                                            title="Delete Team"
-                                                                            aria-label={`Delete ${team.name}`}
-                                                                        >
-                                                                            {deletingTeamId === (team.id || team._id) ? <AiOutlineLoading3Quarters className="animate-spin text-sm" /> : <MdDelete className="text-sm" />}
-                                                                        </button>
-                                                                    </div>
-                                                                </div>
-
-                                                                <div className="flex items-center gap-4 md:contents">
-                                                                <div className="min-w-0 flex-1 md:mb-3">
-                                                                    <div className="flex flex-col gap-2.5">
-                                                                        <div className={`flex justify-between gap-2 text-muted ${styles.progressLabel}`}>
-                                                                            <span>{completedTasks} of {totalTasks} complete</span>
-                                                                            <span>{totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0}%</span>
-                                                                        </div>
-                                                                        <div role="progressbar" aria-label={`${team.name} task completion`} aria-valuenow={totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0} aria-valuemin={0} aria-valuemax={100} className="w-full h-1 bg-raised overflow-hidden">
-                                                                            <div
-                                                                                className="h-full bg-accent"
-                                                                                style={{ width: `${totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0}%` }}
-                                                                            />
+                                                                    <div className="flex justify-between items-start gap-2 mb-2 md:gap-3 md:mb-3">
+                                                                        <div className="min-w-0 self-center"><p className={`${styles.teamLabel} hidden md:block mb-2.5`}>{totalTasks} {totalTasks === 1 ? "task" : "tasks"}</p>
+                                                                            <h2 className="min-w-0 self-center text-base md:text-[19px] text-ink break-words">
+                                                                                <Link href={`/teams/${team.id || team._id}`} className="hover:text-ink transition-colors">{team.name}</Link>
+                                                                            </h2></div>
+                                                                        <div className="flex shrink-0 items-center gap-1">
+                                                                            <button
+                                                                                onClick={(e) => {
+                                                                                    e.preventDefault();
+                                                                                    handleAISummary(team);
+                                                                                }}
+                                                                                disabled={isSummarizing}
+                                                                                className="inline-flex h-10 w-10 md:h-8 md:w-8 items-center justify-center rounded-md text-subtle hover:bg-raised hover:text-ink transition-colors cursor-pointer disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-blue-300"
+                                                                                title="AI Summary"
+                                                                                aria-label={`Summarize ${team.name}`}
+                                                                            >
+                                                                                {isSummarizing ? (
+                                                                                    <AiOutlineLoading3Quarters className="animate-spin text-sm" />
+                                                                                ) : (
+                                                                                    <RiGeminiFill className="text-sm" />
+                                                                                )}
+                                                                            </button>
+                                                                            <button
+                                                                                onClick={() => setTeamToDelete(team)}
+                                                                                disabled={deletingTeamId === (team.id || team._id)}
+                                                                                className="inline-flex h-10 w-10 md:h-8 md:w-8 items-center justify-center rounded-md text-subtle hover:bg-danger-bg hover:text-danger transition-colors cursor-pointer disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-blue-300"
+                                                                                title="Delete Team"
+                                                                                aria-label={`Delete ${team.name}`}
+                                                                            >
+                                                                                {deletingTeamId === (team.id || team._id) ? <AiOutlineLoading3Quarters className="animate-spin text-sm" /> : <MdDelete className="text-sm" />}
+                                                                            </button>
                                                                         </div>
                                                                     </div>
-                                                                </div>
 
-                                                                <Link
-                                                                    href={`/teams/${team.id || team._id}`}
-                                                                    className="flex min-h-10 shrink-0 items-center justify-between gap-2 text-muted hover:text-ink transition-colors md:min-h-0 md:border-t md:border-line md:pt-3 md:mt-auto"
-                                                                >
-                                                                    <div className="flex items-center gap-3">
-                                                                        <span className="text-xs md:text-sm font-medium">Open board</span>
+                                                                    <div className="flex items-center gap-4 md:contents">
+                                                                        <div className="min-w-0 flex-1 md:mb-3">
+                                                                            <div className="flex flex-col gap-2.5">
+                                                                                <div className={`flex justify-between gap-2 text-muted ${styles.progressLabel}`}>
+                                                                                    <span>{completedTasks} of {totalTasks} complete</span>
+                                                                                    <span>{totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0}%</span>
+                                                                                </div>
+                                                                                <div role="progressbar" aria-label={`${team.name} task completion`} aria-valuenow={totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0} aria-valuemin={0} aria-valuemax={100} className="w-full h-1 bg-raised overflow-hidden">
+                                                                                    <div
+                                                                                        className="h-full bg-accent"
+                                                                                        style={{ width: `${totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0}%` }}
+                                                                                    />
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <Link
+                                                                            href={`/teams/${team.id || team._id}`}
+                                                                            className="flex min-h-10 shrink-0 items-center justify-between gap-2 text-muted hover:text-ink transition-colors md:min-h-0 md:border-t md:border-line md:pt-3 md:mt-auto"
+                                                                        >
+                                                                            <div className="flex items-center gap-3">
+                                                                                <span className="text-xs md:text-sm font-medium">Open board</span>
+                                                                            </div>
+                                                                            <MdArrowForward aria-hidden="true" />
+                                                                        </Link>
                                                                     </div>
-                                                                    <MdArrowForward aria-hidden="true" />
-                                                                </Link>
-                                                                </div>
                                                                 </div>
                                                             );
                                                         })}

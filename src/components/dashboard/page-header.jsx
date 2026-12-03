@@ -1,7 +1,7 @@
 import Link from "next/link";
 import styles from "./dashboard.module.css";
 
-export default function PageHeader({ title, description, section, actions, badge, parent }) {
+export default function PageHeader({ title, description, section, actions, actionsClassName = "", badge, parent, titleAction }) {
     return <header className={styles.header}>
         <div className={styles.breadcrumb}>
             <span>Workspace</span>
@@ -14,10 +14,13 @@ export default function PageHeader({ title, description, section, actions, badge
         </div>
         <div className={styles.headingRow}>
             <div className={styles.heading}>
-                <h1>{title}</h1>
+                <div className="flex items-center justify-between gap-3">
+                    <h1>{title}</h1>
+                    {titleAction}
+                </div>
                 {/* <p>{description}</p>*/}
             </div>
-            {actions && <div className={styles.actions}>{actions}</div>}
+            {actions && <div className={`flex w-full flex-wrap items-center gap-2.5 md:w-auto ${actionsClassName}`}>{actions}</div>}
         </div>
     </header>;
 }

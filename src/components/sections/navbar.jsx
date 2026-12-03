@@ -33,14 +33,21 @@ export const Navbar = () => {
     return (
         <>
             <header className={styles.navbar}>
-                <Link href="/" className={styles.brand}><Image src="/TaskPilot-favicon.png" alt="" width={30} height={30} priority />Team Tasks</Link>
+                <Link href="/" className={styles.brand}>
+                    <Image src="/TaskPilot-favicon.png" alt="" width={30} height={30} priority />
+                    Team Tasks
+                </Link>
                 <div className={styles.navControls}>
                     <ThemeSwitch />
                     <nav className={styles.desktopNav} aria-label="Main navigation">{links.map(link => <Link href={link.href} key={link.label}>{link.label}</Link>)}<Link href={session ? "/teams" : "/auth/signup"} className={styles.navCta}>{session ? "Open dashboard" : "Get started"}<PiArrowUpRight aria-hidden="true" /></Link></nav>
                     <button type="button" className={styles.menuButton} onClick={() => setMenuOpen(true)} aria-label="Open navigation" aria-controls="landing-navigation" aria-expanded={menuOpen}><PiList size={24} /></button></div>
             </header>
             <dialog ref={dialogRef} id="landing-navigation" className={styles.mobileMenu} onClose={() => setMenuOpen(false)} onClick={event => { if (event.target === event.currentTarget) setMenuOpen(false); }} aria-label="Main navigation">
-                <button type="button" className={styles.closeMenu} aria-label="Close navigation" onClick={() => setMenuOpen(false)}><PiX size={25} /></button>
+                <Link href="/" className={styles.menuBrand} onClick={() => setMenuOpen(false)}>
+                    <Image src="/TaskPilot-favicon.png" alt="" width={26} height={26} />
+                    Team Tasks
+                </Link>
+                <button type="button" className={styles.closeMenu} aria-label="Close navigation" onClick={() => setMenuOpen(false)}><PiX size={21} /></button>
                 <nav>{links.map(link => <Link key={link.label} href={link.href} onClick={() => setMenuOpen(false)}>{link.label}</Link>)}<Link href={session ? "/teams" : "/auth/signup"} className={styles.primary} onClick={() => setMenuOpen(false)}>{session ? "Open dashboard" : "Get started"}<PiArrowUpRight aria-hidden="true" /></Link></nav>
             </dialog>
         </>

@@ -47,7 +47,6 @@
     --app-danger-border: #694447;
 }
 
-/* A gentler charcoal canvas keeps long dashboard sessions comfortable. */
 :root[data-theme="dark"] .dashboard-theme {
     --app-bg: #222426;
     --app-panel: #292b2d;
